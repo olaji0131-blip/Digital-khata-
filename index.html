@@ -4,47 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digital Khata</title>
+<title>Digital Khata 5.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7f5;color:#17251f;font-family:Arial,sans-serif}
 header{background:#08784c;color:white;padding:20px 17px 25px;border-radius:0 0 23px 23px}
-.top{display:flex;justify-content:space-between;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font-size:22px;font-weight:bold}
 .logo span{color:#b7f2d1}
 .tag{font-size:11px;opacity:.85;margin-top:5px}
 .container{padding:15px;max-width:650px;margin:auto}
-.total{background:white;padding:19px;border-radius:16px;margin-top:-4px;box-shadow:0 4px 15px #00000008}
-.total small{color:#718078}
-.total h1{font-size:31px;color:#08784c;margin:8px 0}
+.total,.stat{background:white;padding:17px;border-radius:15px;box-shadow:0 3px 12px #00000008}
+.total small,.stat small{color:#718078}
+.total h1{font-size:30px;color:#08784c;margin:8px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
-.stat{background:white;padding:15px;border-radius:14px;box-shadow:0 3px 12px #00000006}
-.stat small{color:#718078}
 .stat h2{font-size:20px;margin:9px 0 0}
-.green{color:#08784c}
-.red{color:#d84b4b}
+.green{color:#08784c}.red{color:#d84b4b}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
 button{border:0;border-radius:10px;padding:13px;background:#08784c;color:white;font-size:14px;font-weight:600;cursor:pointer}
-button:active{opacity:.8}
+button:disabled{opacity:.5}
 .light{background:#e5f5ec;color:#08784c}
 .danger{background:#d83e3e;color:white}
 .title{font-size:18px;font-weight:bold;margin:22px 0 12px}
-.search{width:100%;padding:14px;border:1px solid #e1e8e3;border-radius:11px;font-size:15px;outline:none;background:white}
+.search,input,select{width:100%;padding:13px;border:1px solid #dfe7e1;border-radius:10px;font-size:15px;background:white;margin-top:7px}
 .customer{background:white;padding:14px;border-radius:13px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .avatar{width:42px;height:42px;border-radius:50%;background:#e5f5ec;color:#08784c;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0}
 .person{display:flex;align-items:center;gap:10px;min-width:0}
-.person strong{font-size:15px}
-.person small{display:block;color:#89958e;margin-top:5px}
+.person strong{font-size:15px}.person small{display:block;color:#89958e;margin-top:5px}
 .amount{text-align:right;font-weight:bold;white-space:nowrap}
-.amount small{display:block;margin-top:7px;font-weight:normal}
 .empty{background:white;padding:30px;text-align:center;color:#849188;border-radius:13px;margin-top:12px}
 .modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;justify-content:center;align-items:center;padding:14px}
 .box{background:#fff;border-radius:18px;padding:19px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
 .box h3{margin:0 0 17px}
 label{font-size:13px;color:#63746a;display:block;margin-top:12px}
-input,select{width:100%;padding:13px;border:1px solid #dfe7e1;border-radius:9px;margin-top:7px;font-size:15px;background:white}
-.row{display:flex;gap:9px;margin-top:15px}
-.row button{flex:1}
+.row{display:flex;gap:9px;margin-top:15px}.row button{flex:1}
 .profile-head{background:#e7f5ec;border-radius:13px;padding:16px;text-align:center;margin-bottom:15px}
 .profile-head .avatar{margin:auto;width:55px;height:55px;font-size:22px}
 .profile-head h2{margin:9px 0 4px;font-size:19px}
@@ -52,382 +45,435 @@ input,select{width:100%;padding:13px;border:1px solid #dfe7e1;border-radius:9px;
 .profile-balance{font-size:26px;font-weight:bold;color:#08784c;margin:12px 0 0}
 .transaction{background:#f4f7f5;padding:12px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;gap:10px}
 .transaction small{display:block;color:#7b8980;margin-top:5px;white-space:pre-line}
-.transaction strong{white-space:nowrap}
 .footer{text-align:center;color:#9aa49e;font-size:11px;padding:22px}
-hr{border:0;border-top:1px solid #edf0ed;margin:15px 0}
+#loginPage{max-width:430px;margin:35px auto;padding:18px}
+.loginCard{background:white;border-radius:18px;padding:22px;box-shadow:0 4px 20px #0000000c}
+.loginCard h2{color:#08784c;text-align:center;margin-top:5px}
+.loginCard p{text-align:center;color:#718078;font-size:13px}
+#appPage{display:none}
+#recaptcha-container{margin-top:12px}
+#message{font-size:13px;color:#d84b4b;margin-top:10px}
+.lang{width:auto;padding:8px 10px;font-size:12px}
 </style>
 </head>
 <body>
 
+<div id="loginPage">
+ <div class="loginCard">
+  <div class="logo" style="text-align:center;color:#08784c">DIGITAL <span>KHATA</span></div>
+  <h2 data-t="welcome">आपका डिजिटल खाता</h2>
+  <p data-t="loginText">अपने खाते में लॉगिन करें या नया खाता बनाएँ।</p>
+
+  <button style="width:100%;margin-top:15px" onclick="googleLogin()" data-t="google">Google से Login करें</button>
+
+  <hr>
+  <label data-t="phone">मोबाइल नंबर</label>
+  <input id="phoneInput" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+  <div id="recaptcha-container"></div>
+  <button style="width:100%;margin-top:12px" onclick="sendOTP()" data-t="sendOtp">OTP भेजें</button>
+
+  <div id="otpArea" style="display:none">
+   <label data-t="otp">OTP दर्ज करें</label>
+   <input id="otpInput" type="number" placeholder="6 अंकों का OTP">
+   <button style="width:100%;margin-top:12px" onclick="verifyOTP()" data-t="verify">OTP Verify करें</button>
+  </div>
+  <div id="message"></div>
+  <p style="margin-top:20px">Digital Khata • Version 5.0</p>
+ </div>
+</div>
+
+<div id="appPage">
 <header>
  <div class="top">
   <div>
    <div class="logo">DIGITAL <span>KHATA</span></div>
-   <div class="tag">आपका अपना डिजिटल हिसाब</div>
+   <div class="tag" data-t="tag">आपका अपना डिजिटल हिसाब</div>
   </div>
-  <div>● ONLINE</div>
+  <div style="text-align:right">
+   <select class="lang" id="language" onchange="changeLanguage()">
+    <option value="hi">हिंदी</option>
+    <option value="en">English</option>
+   </select>
+   <button class="light" style="margin-top:7px;padding:8px" onclick="logout()" data-t="logout">Logout</button>
+  </div>
  </div>
 </header>
 
 <div class="container">
  <div class="total">
-  <small>कुल बाकी पैसा (सभी ग्राहक)</small>
+  <small data-t="totalBalance">कुल बाकी पैसा (सभी ग्राहक)</small>
   <h1 id="total">₹0</h1>
   <small id="count">0 ग्राहक</small>
  </div>
-
  <div class="stats">
-  <div class="stat">
-   <small>आज का उधार</small>
-   <h2 class="red" id="udhar">₹0</h2>
-  </div>
-  <div class="stat">
-   <small>आज की जमा</small>
-   <h2 class="green" id="jama">₹0</h2>
-  </div>
+  <div class="stat"><small data-t="todayUdhar">आज का उधार</small><h2 class="red" id="udhar">₹0</h2></div>
+  <div class="stat"><small data-t="todayJama">आज की जमा</small><h2 class="green" id="jama">₹0</h2></div>
  </div>
-
  <div class="actions">
-  <button onclick="openAdd()">+ नया ग्राहक</button>
+  <button onclick="openAdd()" data-t="addCustomer">+ नया ग्राहक</button>
  </div>
-
- <div class="title">ग्राहकों का हिसाब</div>
- <input class="search" id="search" placeholder="⌕ नाम या मोबाइल नंबर खोजें..." oninput="render()">
+ <div class="title" data-t="customerAccounts">ग्राहकों का हिसाब</div>
+ <input class="search" id="search" placeholder="नाम या मोबाइल नंबर खोजें..." oninput="render()">
  <div id="list"></div>
- <div class="footer">DIGITAL KHATA • Version 4.0</div>
+ <div class="footer">DIGITAL KHATA • Version 5.0 • Firebase Sync</div>
+</div>
 </div>
 
-<div class="modal" id="addModal">
- <div class="box">
-  <h3>नया ग्राहक जोड़ें</h3>
-  <label>ग्राहक का नाम</label>
-  <input id="newName" placeholder="पूरा नाम">
-  <label>मोबाइल नंबर</label>
-  <input id="newPhone" type="tel" maxlength="10" placeholder="10 अंकों का नंबर">
-  <div class="row">
-   <button class="light" onclick="closeModal('addModal')">रद्द करें</button>
-   <button onclick="addCustomer()">सेव करें</button>
-  </div>
+<div class="modal" id="addModal"><div class="box">
+ <h3 data-t="newCustomer">नया ग्राहक जोड़ें</h3>
+ <label data-t="customerName">ग्राहक का नाम</label>
+ <input id="newName" placeholder="पूरा नाम">
+ <label data-t="mobile">मोबाइल नंबर</label>
+ <input id="newPhone" type="tel" maxlength="10" placeholder="10 अंकों का नंबर">
+ <div class="row">
+  <button class="light" onclick="closeModal('addModal')" data-t="cancel">रद्द करें</button>
+  <button onclick="addCustomer()" data-t="save">सेव करें</button>
  </div>
-</div>
+</div></div>
 
-<div class="modal" id="profileModal">
- <div class="box">
-  <div class="profile-head">
-   <div class="avatar" id="avatar">A</div>
-   <h2 id="profileName"></h2>
-   <p id="profilePhone"></p>
-   <div class="profile-balance" id="profileBalance">₹0</div>
-   <small>कुल बाकी पैसा</small>
-  </div>
-
-  <div class="actions">
-   <button onclick="openTransaction('udhar')">+ उधार</button>
-   <button class="light" onclick="openTransaction('jama')">+ जमा</button>
-  </div>
-
-  <button class="light" style="width:100%" onclick="shareKhata()">WhatsApp पर हिसाब भेजें</button>
-
-  <div class="title">लेन-देन की हिस्ट्री</div>
-  <div id="transactions"></div>
-
-  <hr>
-  <div class="row">
-   <button class="light" onclick="editCustomer()">Edit</button>
-   <button class="danger" onclick="deleteCustomer()">Delete</button>
-  </div>
-  <button class="light" style="width:100%;margin-top:10px" onclick="closeModal('profileModal')">बंद करें</button>
+<div class="modal" id="profileModal"><div class="box">
+ <div class="profile-head">
+  <div class="avatar" id="avatar">A</div>
+  <h2 id="profileName"></h2><p id="profilePhone"></p>
+  <div class="profile-balance" id="profileBalance">₹0</div>
+  <small data-t="remaining">कुल बाकी पैसा</small>
  </div>
-</div>
-
-<div class="modal" id="transactionModal">
- <div class="box">
-  <h3 id="transactionTitle">नया लेन-देन</h3>
-  <label>रकम (₹)</label>
-  <input id="txAmount" type="number" min="1" placeholder="रकम लिखें">
-  <label>विवरण</label>
-  <input id="txNote" placeholder="जैसे सामान खरीदा">
-  <div class="row">
-   <button class="light" onclick="closeModal('transactionModal')">रद्द करें</button>
-   <button onclick="saveTransaction()">सेव करें</button>
-  </div>
+ <div class="actions">
+  <button onclick="openTransaction('udhar')" data-t="udhar">+ उधार</button>
+  <button class="light" onclick="openTransaction('jama')" data-t="jamaButton">+ जमा</button>
  </div>
-</div>
-
-<div class="modal" id="editModal">
- <div class="box">
-  <h3>ग्राहक की जानकारी बदलें</h3>
-  <label>नाम</label>
-  <input id="editName">
-  <label>मोबाइल नंबर</label>
-  <input id="editPhone" maxlength="10" type="tel">
-  <div class="row">
-   <button class="light" onclick="closeModal('editModal')">रद्द करें</button>
-   <button onclick="saveEdit()">अपडेट करें</button>
-  </div>
+ <button class="light" style="width:100%" onclick="shareKhata()" data-t="whatsapp">WhatsApp पर हिसाब भेजें</button>
+ <div class="title" data-t="history">लेन-देन की हिस्ट्री</div>
+ <div id="transactions"></div>
+ <hr>
+ <div class="row">
+  <button class="light" onclick="editCustomer()">Edit</button>
+  <button class="danger" onclick="deleteCustomer()" data-t="delete">Delete</button>
  </div>
-</div>
+ <button class="light" style="width:100%;margin-top:10px" onclick="closeModal('profileModal')" data-t="close">बंद करें</button>
+</div></div>
 
-<script>
-const KEY="digitalKhataCustomers";
+<div class="modal" id="transactionModal"><div class="box">
+ <h3 id="transactionTitle">नया लेन-देन</h3>
+ <label data-t="amount">रकम (₹)</label>
+ <input id="txAmount" type="number" min="1" placeholder="रकम लिखें">
+ <label data-t="description">विवरण</label>
+ <input id="txNote" placeholder="जैसे सामान खरीदा">
+ <div class="row">
+  <button class="light" onclick="closeModal('transactionModal')" data-t="cancel">रद्द करें</button>
+  <button onclick="saveTransaction()" data-t="save">सेव करें</button>
+ </div>
+</div></div>
+
+<div class="modal" id="editModal"><div class="box">
+ <h3 data-t="editCustomer">ग्राहक की जानकारी बदलें</h3>
+ <label data-t="customerName">नाम</label><input id="editName">
+ <label data-t="mobile">मोबाइल नंबर</label><input id="editPhone" maxlength="10" type="tel">
+ <div class="row">
+  <button class="light" onclick="closeModal('editModal')" data-t="cancel">रद्द करें</button>
+  <button onclick="saveEdit()" data-t="update">अपडेट करें</button>
+ </div>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+ getAuth, GoogleAuthProvider, signInWithPopup, signInWithPhoneNumber,
+ RecaptchaVerifier, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+ getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB7Zyq8kFO_o4QomA9Gne9dl_laPJcL4Jc",
+ authDomain: "digital-khata-829ac.firebaseapp.com",
+ projectId: "digital-khata-829ac",
+ storageBucket: "digital-khata-829ac.firebasestorage.app",
+ messagingSenderId: "504255191534",
+ appId: "1:504255191534:web:d0d6980825b0f891c6d6ff",
+ measurementId: "G-68813CLXVN"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
+
 let customers=[];
 let selectedId=null;
 let transactionType="udhar";
+let currentUser=null;
+let stopListening=null;
+let confirmationResult=null;
+let recaptchaVerifier=null;
+let lang="hi";
 
-function load(){
- try{
-  let data=JSON.parse(localStorage.getItem(KEY)||"[]");
-  if(!Array.isArray(data))throw Error("Invalid data");
-  customers=data;
- }catch(e){
-  alert("पुराना डेटा पढ़ने में समस्या है। पुराने डेटा को सुरक्षित रखें।");
-  customers=[];
+const words={
+ hi:{
+  welcome:"आपका डिजिटल खाता",loginText:"अपने खाते में लॉगिन करें या नया खाता बनाएँ।",
+  google:"Google से Login करें",phone:"मोबाइल नंबर",sendOtp:"OTP भेजें",
+  otp:"OTP दर्ज करें",verify:"OTP Verify करें",tag:"आपका अपना डिजिटल हिसाब",
+  logout:"Logout",totalBalance:"कुल बाकी पैसा (सभी ग्राहक)",
+  todayUdhar:"आज का उधार",todayJama:"आज की जमा",addCustomer:"+ नया ग्राहक",
+  customerAccounts:"ग्राहकों का हिसाब",newCustomer:"नया ग्राहक जोड़ें",
+  customerName:"ग्राहक का नाम",mobile:"मोबाइल नंबर",cancel:"रद्द करें",
+  save:"सेव करें",remaining:"कुल बाकी पैसा",udhar:"उधार दर्ज करें",
+  jamaButton:"+ जमा",whatsapp:"WhatsApp पर हिसाब भेजें",
+  history:"लेन-देन की हिस्ट्री",delete:"Delete",close:"बंद करें",
+  amount:"रकम (₹)",description:"विवरण",editCustomer:"ग्राहक की जानकारी बदलें",
+  update:"अपडेट करें",find:"नाम या मोबाइल नंबर खोजें...",
+  noCustomer:"अभी कोई ग्राहक नहीं है।",notFound:"कोई ग्राहक नहीं मिला",
+  view:"हिसाब देखें",noNumber:"नंबर नहीं",noTransactions:"अभी कोई लेन-देन नहीं है।",
+  given:"उधार दिया",received:"पैसा जमा",nameRequired:"नाम लिखें",
+  validPhone:"सही 10 अंकों का नंबर लिखें",validAmount:"सही रकम लिखें",
+  tooMuch:"जमा रकम बाकी रकम से ज्यादा है",phoneFirst:"पहले ग्राहक का मोबाइल नंबर जोड़ें",
+  confirmDelete:"का पूरा हिसाब हटाना चाहते हैं?",noOtp:"पहले OTP भेजें",
+  enterOtp:"6 अंकों का सही OTP लिखें",otpSent:"OTP भेज दिया गया है।",
+  loggedOut:"आप Logout हो गए हैं।",loading:"लोड हो रहा है..."
+ },
+ en:{
+  welcome:"Your Digital Account",loginText:"Login or create your account.",
+  google:"Login with Google",phone:"Mobile number",sendOtp:"Send OTP",
+  otp:"Enter OTP",verify:"Verify OTP",tag:"Your personal digital account",
+  logout:"Logout",totalBalance:"Total outstanding (all customers)",
+  todayUdhar:"Today's credit",todayJama:"Today's received",addCustomer:"+ Add Customer",
+  customerAccounts:"Customer Accounts",newCustomer:"Add New Customer",
+  customerName:"Customer Name",mobile:"Mobile Number",cancel:"Cancel",
+  save:"Save",remaining:"Total outstanding",udhar:"Add Credit",
+  jamaButton:"+ Received",whatsapp:"Share on WhatsApp",
+  history:"Transaction History",delete:"Delete",close:"Close",
+  amount:"Amount (₹)",description:"Description",editCustomer:"Edit Customer",
+  update:"Update",find:"Search name or mobile...",
+  noCustomer:"No customers yet.",notFound:"No customer found",
+  view:"View Account",noNumber:"No number",noTransactions:"No transactions yet.",
+  given:"Credit given",received:"Payment received",nameRequired:"Enter name",
+  validPhone:"Enter a valid 10-digit number",validAmount:"Enter a valid amount",
+  tooMuch:"Payment is greater than the outstanding balance",phoneFirst:"Add customer's mobile number first",
+  confirmDelete:"Delete the complete account for",noOtp:"Send OTP first",
+  enterOtp:"Enter the correct 6-digit OTP",otpSent:"OTP has been sent.",
+  loggedOut:"You have logged out.",loading:"Loading..."
  }
+};
+
+function tr(k){return words[lang][k]||k}
+window.changeLanguage=()=>{
+ lang=document.getElementById("language").value;
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const k=el.getAttribute("data-t");
+  el.textContent=tr(k);
+ });
+ document.getElementById("search").placeholder=tr("find");
+ render();
+};
+
+function showMessage(msg,color){
+ const el=document.getElementById("message");
+ el.textContent=msg;
+ el.style.color=color||"#d84b4b";
 }
 
-function save(){
- localStorage.setItem(KEY,JSON.stringify(customers));
+window.googleLogin=async()=>{
+ try{
+  await signInWithPopup(auth,provider);
+ }catch(e){showMessage(e.message)}
+};
+
+window.sendOTP=async()=>{
+ const phone=document.getElementById("phoneInput").value.trim();
+ if(!/^[0-9]{10}$/.test(phone))return showMessage(tr("validPhone"));
+ try{
+  if(recaptchaVerifier)recaptchaVerifier.clear();
+  recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  await recaptchaVerifier.render();
+  confirmationResult=await signInWithPhoneNumber(auth,"+91"+phone,recaptchaVerifier);
+  document.getElementById("otpArea").style.display="block";
+  showMessage(tr("otpSent"),"#08784c");
+ }catch(e){
+  showMessage(e.message);
+  if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}
+ }
+};
+
+window.verifyOTP=async()=>{
+ if(!confirmationResult)return showMessage(tr("noOtp"));
+ const code=document.getElementById("otpInput").value.trim();
+ if(!/^[0-9]{6}$/.test(code))return showMessage(tr("enterOtp"));
+ try{
+  await confirmationResult.confirm(code);
+ }catch(e){showMessage(e.message)}
+};
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(user){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("appPage").style.display="block";
+  startSync();
+ }else{
+  if(stopListening){stopListening();stopListening=null}
+  customers=[];
+  document.getElementById("appPage").style.display="none";
+  document.getElementById("loginPage").style.display="block";
+ }
+});
+
+function customerCollection(){
+ return collection(db,"users",currentUser.uid,"customers");
 }
 
-function money(n){
- return "₹"+Number(n).toLocaleString("en-IN");
+function startSync(){
+ if(stopListening)stopListening();
+ stopListening=onSnapshot(customerCollection(),snapshot=>{
+  customers=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+ },error=>{
+  alert("Firebase Sync Error: "+error.message);
+ });
 }
 
+async function saveCustomer(c){
+ if(!currentUser)throw Error("Login required");
+ await setDoc(doc(db,"users",currentUser.uid,"customers",c.id),c);
+}
+
+window.logout=async()=>{
+ if(!confirm("Logout करना चाहते हैं?"))return;
+ await signOut(auth);
+};
+
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 function balance(c){
- return c.transactions.reduce((s,t)=>
-  s+(t.type==="udhar"?t.amount:-t.amount),0);
+ return (c.transactions||[]).reduce((s,t)=>
+  s+(t.type==="udhar"?Number(t.amount):-Number(t.amount)),0);
 }
-
 function today(){
  let d=new Date();
  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function render(){
  let total=0,u=0,j=0;
  customers.forEach(c=>{
   total+=balance(c);
-  c.transactions.forEach(t=>{
+  (c.transactions||[]).forEach(t=>{
    if(t.date===today()){
-    if(t.type==="udhar")u+=t.amount;
-    else j+=t.amount;
+    if(t.type==="udhar")u+=Number(t.amount);
+    else j+=Number(t.amount);
    }
   });
  });
-
  document.getElementById("total").textContent=money(total);
  document.getElementById("udhar").textContent=money(u);
  document.getElementById("jama").textContent=money(j);
- document.getElementById("count").textContent=customers.length+" ग्राहक";
+ document.getElementById("count").textContent=customers.length+(lang==="hi"?" ग्राहक":" customers");
 
- let q=document.getElementById("search").value.toLowerCase().trim();
- let list=document.getElementById("list");
- list.replaceChildren();
-
- let found=customers.filter(c=>
-  c.name.toLowerCase().includes(q)||(c.phone||"").includes(q)
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const found=customers.filter(c=>
+  (c.name||"").toLowerCase().includes(q)||(c.phone||"").includes(q)
  );
-
+ const list=document.getElementById("list");
+ list.innerHTML="";
  if(!found.length){
-  let e=document.createElement("div");
-  e.className="empty";
-  e.textContent=customers.length?"कोई ग्राहक नहीं मिला":"अभी कोई ग्राहक नहीं है।";
-  list.append(e);
+  list.innerHTML='<div class="empty">'+(customers.length?tr("notFound"):tr("noCustomer"))+'</div>';
   return;
  }
-
  found.forEach(c=>{
-  let div=document.createElement("div");
+  const div=document.createElement("div");
   div.className="customer";
-
-  let person=document.createElement("div");
-  person.className="person";
-
-  let av=document.createElement("div");
-  av.className="avatar";
-  av.textContent=c.name.charAt(0).toUpperCase();
-
-  let info=document.createElement("div");
-  let name=document.createElement("strong");
-  name.textContent=c.name;
-  let phone=document.createElement("small");
-  phone.textContent=c.phone||"नंबर नहीं";
-  info.append(name,phone);
-  person.append(av,info);
-
-  let right=document.createElement("div");
-  right.className="amount";
-  right.textContent=money(balance(c));
-  right.style.color=balance(c)>0?"#d84b4b":"#08784c";
-
-  let btn=document.createElement("button");
-  btn.className="light";
-  btn.textContent="हिसाब देखें";
-  btn.style.display="block";
-  btn.style.marginTop="7px";
-  btn.onclick=()=>openProfile(c.id);
-
-  let wrap=document.createElement("div");
-  wrap.style.textAlign="right";
-  wrap.append(right,btn);
-
-  div.append(person,wrap);
+  const color=balance(c)>0?"#d84b4b":"#08784c";
+  div.innerHTML=`
+   <div class="person">
+    <div class="avatar">${esc((c.name||"?").charAt(0).toUpperCase())}</div>
+    <div><strong>${esc(c.name)}</strong><small>${esc(c.phone||tr("noNumber"))}</small></div>
+   </div>
+   <div class="amount" style="color:${color}">
+    ${money(balance(c))}
+    <button class="light" style="display:block;margin-top:7px" data-id="${esc(c.id)}">${tr("view")}</button>
+   </div>`;
+  div.querySelector("button").onclick=()=>openProfile(c.id);
   list.append(div);
  });
 }
 
-function openAdd(){
- document.getElementById("addModal").style.display="flex";
-}
+window.openAdd=()=>document.getElementById("addModal").style.display="flex";
+window.closeModal=id=>document.getElementById(id).style.display="none";
 
-function closeModal(id){
- document.getElementById(id).style.display="none";
-}
-
-function addCustomer(){
- let name=document.getElementById("newName").value.trim();
- let phone=document.getElementById("newPhone").value.trim();
-
- if(!name)return alert("नाम लिखें");
- if(phone&&!/^[0-9]{10}$/.test(phone))return alert("सही 10 अंकों का नंबर लिखें");
-
- customers.push({
-  id:Date.now().toString(),
-  name,phone,transactions:[]
- });
-
- save();
- document.getElementById("newName").value="";
- document.getElementById("newPhone").value="";
- closeModal("addModal");
- render();
-}
+window.addCustomer=async()=>{
+ const name=document.getElementById("newName").value.trim();
+ const phone=document.getElementById("newPhone").value.trim();
+ if(!name)return alert(tr("nameRequired"));
+ if(phone&&!/^[0-9]{10}$/.test(phone))return alert(tr("validPhone"));
+ const c={id:Date.now().toString(),name,phone,transactions:[]};
+ try{
+  await saveCustomer(c);
+  document.getElementById("newName").value="";
+  document.getElementById("newPhone").value="";
+  closeModal("addModal");
+ }catch(e){alert("Save Error: "+e.message)}
+};
 
 function openProfile(id){
  selectedId=id;
- let c=customers.find(x=>x.id===id);
+ const c=customers.find(x=>x.id===id);
  if(!c)return;
-
- document.getElementById("avatar").textContent=c.name.charAt(0).toUpperCase();
+ document.getElementById("avatar").textContent=(c.name||"?").charAt(0).toUpperCase();
  document.getElementById("profileName").textContent=c.name;
- document.getElementById("profilePhone").textContent=c.phone||"मोबाइल नंबर नहीं";
+ document.getElementById("profilePhone").textContent=c.phone||tr("noNumber");
  document.getElementById("profileBalance").textContent=money(balance(c));
-
- let area=document.getElementById("transactions");
- area.replaceChildren();
-
- if(!c.transactions.length){
-  let p=document.createElement("p");
-  p.textContent="अभी कोई लेन-देन नहीं है।";
-  area.append(p);
+ const area=document.getElementById("transactions");
+ area.innerHTML="";
+ if(!(c.transactions||[]).length){
+  area.innerHTML="<p>"+tr("noTransactions")+"</p>";
  }
-
- [...c.transactions].reverse().forEach(t=>{
-  let div=document.createElement("div");
+ [...(c.transactions||[])].reverse().forEach(t=>{
+  const div=document.createElement("div");
   div.className="transaction";
-
-  let left=document.createElement("div");
-  let title=document.createElement("strong");
-  title.textContent=t.type==="udhar"?"उधार दिया":"पैसा जमा";
-  let note=document.createElement("small");
-  note.textContent=t.date+(t.note?"\n"+t.note:"");
-  left.append(title,note);
-
-  let right=document.createElement("strong");
-  right.textContent=(t.type==="udhar"?"+":"-")+money(t.amount);
-  right.style.color=t.type==="udhar"?"#d84b4b":"#08784c";
-
-  div.append(left,right);
+  const title=t.type==="udhar"?tr("given"):tr("received");
+  const sign=t.type==="udhar"?"+":"-";
+  const color=t.type==="udhar"?"#d84b4b":"#08784c";
+  div.innerHTML=`
+   <div><strong>${title}</strong>
+   <small>${esc(t.date)}${t.note?"\n"+esc(t.note):""}</small></div>
+   <strong style="color:${color}">${sign}${money(t.amount)}</strong>`;
   area.append(div);
  });
-
  document.getElementById("profileModal").style.display="flex";
 }
-
-function openTransaction(type){
+window.openTransaction=type=>{
  transactionType=type;
- document.getElementById("transactionTitle").textContent=type==="udhar"?"उधार दर्ज करें":"जमा दर्ज करें";
+ document.getElementById("transactionTitle").textContent=
+  type==="udhar"?tr("udhar"):tr("jamaButton");
  document.getElementById("txAmount").value="";
  document.getElementById("txNote").value="";
  closeModal("profileModal");
  document.getElementById("transactionModal").style.display="flex";
-}
+};
 
-function saveTransaction(){
- let amount=Number(document.getElementById("txAmount").value);
- let note=document.getElementById("txNote").value.trim();
-
- if(!Number.isSafeInteger(amount)||amount<=0)return alert("सही रकम लिखें");
-
- let c=customers.find(x=>x.id===selectedId);
+window.saveTransaction=async()=>{
+ const amount=Number(document.getElementById("txAmount").value);
+ const note=document.getElementById("txNote").value.trim();
+ if(!Number.isSafeInteger(amount)||amount<=0)return alert(tr("validAmount"));
+ const c=customers.find(x=>x.id===selectedId);
  if(!c)return;
-
- if(transactionType==="jama"&&amount>balance(c))
-  return alert("जमा रकम बाकी रकम से ज्यादा है");
-
- c.transactions.push({
+ if(transactionType==="jama"&&amount>balance(c))return alert(tr("tooMuch"));
+ const updated={...c,transactions:[...(c.transactions||[]),{
   amount,type:transactionType,note,date:today()
- });
+ }]};
+ try{
+  await saveCustomer(updated);
+  closeModal("transactionModal");
+  openProfile(c.id);
+ }catch(e){alert("Save Error: "+e.message)}
+};
 
- save();
- closeModal("transactionModal");
- render();
- openProfile(c.id);
-}
-
-function editCustomer(){
- let c=customers.find(x=>x.id===selectedId);
+window.editCustomer=()=>{
+ const c=customers.find(x=>x.id===selectedId);
  if(!c)return;
  document.getElementById("editName").value=c.name;
- document.getElementById("editPhone").value=c.phone||"";
- closeModal("profileModal");
- document.getElementById("editModal").style.display="flex";
-}
-
-function saveEdit(){
- let c=customers.find(x=>x.id===selectedId);
- let name=document.getElementById("editName").value.trim();
- let phone=document.getElementById("editPhone").value.trim();
-
- if(!name)return alert("नाम लिखें");
- if(phone&&!/^[0-9]{10}$/.test(phone))return alert("सही नंबर लिखें");
-
- c.name=name;
- c.phone=phone;
- save();
- closeModal("editModal");
- render();
- openProfile(c.id);
-}
-
-function deleteCustomer(){
- let c=customers.find(x=>x.id===selectedId);
- if(!c)return;
- if(!confirm(c.name+" का पूरा हिसाब हटाना चाहते हैं?"))return;
-
- customers=customers.filter(x=>x.id!==selectedId);
- save();
- selectedId=null;
- closeModal("profileModal");
- render();
-}
-
-function shareKhata(){
- let c=customers.find(x=>x.id===selectedId);
- if(!c)return;
- if(!c.phone)return alert("पहले ग्राहक का मोबाइल नंबर जोड़ें");
-
- let msg="नमस्ते "+c.name+
- "\nआपका Digital Khata हिसाब:"+
- "\nकुल बाकी: "+money(balance(c))+
- "\n\nधन्यवाद!";
-
- let url="https://wa.me/91"+c.phone+"?text="+encodeURIComponent(msg);
- window.open(url,"_blank");
-}
-
-load();
-render();
-</script>
-</body>
-</html>
+ document.getElementById("editPhone").valu
