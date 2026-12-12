@@ -274,9 +274,16 @@ function showMessage(msg,color){
 }
 
 window.googleLogin=async()=>{
+ showMessage("Google Login शुरू हो रहा है...","#08784c");
+
  try{
-  await signInWithPopup(auth,provider);
- }catch(e){showMessage(e.message)}
+  const result=await signInWithPopup(auth,provider);
+  showMessage("Login सफल: "+result.user.email,"#08784c");
+ }catch(e){
+  showMessage("ERROR CODE: "+e.code+" | "+e.message);
+  console.error("Google Login Error:",e);
+  alert("Google Login Error:\n"+e.code+"\n"+e.message);
+ }
 };
 
 window.sendOTP=async()=>{
