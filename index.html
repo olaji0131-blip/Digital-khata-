@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Khata</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#17251f;font-family:Arial,sans-serif}
+header{background:#08784c;color:white;padding:20px 17px 25px;border-radius:0 0 23px 23px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#b7f2d1}
+.tag{font-size:11px;opacity:.85;margin-top:5px}
+.container{padding:15px;max-width:650px;margin:auto}
+.total{background:white;padding:19px;border-radius:16px;margin-top:-4px;box-shadow:0 4px 15px #00000008}
+.total small{color:#718078}
+.total h1{font-size:31px;color:#08784c;margin:8px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.stat{background:white;padding:15px;border-radius:14px;box-shadow:0 3px 12px #00000006}
+.stat small{color:#718078}
+.stat h2{font-size:20px;margin:9px 0 0}
+.green{color:#08784c}
+.red{color:#d84b4b}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+button{border:0;border-radius:10px;padding:13px;background:#08784c;color:white;font-size:14px;font-weight:600;cursor:pointer}
+button:active{opacity:.8}
+.light{background:#e5f5ec;color:#08784c}
+.danger{background:#d83e3e;color:white}
+.title{font-size:18px;font-weight:bold;margin:22px 0 12px}
+.search{width:100%;padding:14px;border:1px solid #e1e8e3;border-radius:11px;font-size:15px;outline:none;background:white}
+.customer{background:white;padding:14px;border-radius:13px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#e5f5ec;color:#08784c;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0}
+.person{display:flex;align-items:center;gap:10px;min-width:0}
+.person strong{font-size:15px}
+.person small{display:block;color:#89958e;margin-top:5px}
+.amount{text-align:right;font-weight:bold;white-space:nowrap}
+.amount small{display:block;margin-top:7px;font-weight:normal}
+.empty{background:white;padding:30px;text-align:center;color:#849188;border-radius:13px;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;justify-content:center;align-items:center;padding:14px}
+.box{background:#fff;border-radius:18px;padding:19px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
+.box h3{margin:0 0 17px}
+label{font-size:13px;color:#63746a;display:block;margin-top:12px}
+input,select{width:100%;padding:13px;border:1px solid #dfe7e1;border-radius:9px;margin-top:7px;font-size:15px;background:white}
+.row{display:flex;gap:9px;margin-top:15px}
+.row button{flex:1}
+.profile-head{background:#e7f5ec;border-radius:13px;padding:16px;text-align:center;margin-bottom:15px}
+.profile-head .avatar{margin:auto;width:55px;height:55px;font-size:22px}
+.profile-head h2{margin:9px 0 4px;font-size:19px}
+.profile-head p{margin:0;color:#6c7b71;font-size:13px}
+.profile-balance{font-size:26px;font-weight:bold;color:#08784c;margin:12px 0 0}
+.transaction{background:#f4f7f5;padding:12px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;gap:10px}
+.transaction small{display:block;color:#7b8980;margin-top:5px;white-space:pre-line}
+.transaction strong{white-space:nowrap}
+.footer{text-align:center;color:#9aa49e;font-size:11px;padding:22px}
+hr{border:0;border-top:1px solid #edf0ed;margin:15px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="logo">DIGITAL <span>KHATA</span></div>
+   <div class="tag">आपका अपना डिजिटल हिसाब</div>
+  </div>
+  <div>● ONLINE</div>
+ </div>
+</header>
+
+<div class="container">
+ <div class="total">
+  <small>कुल बाकी पैसा (सभी ग्राहक)</small>
+  <h1 id="total">₹0</h1>
+  <small id="count">0 ग्राहक</small>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>आज का उधार</small>
+   <h2 class="red" id="udhar">₹0</h2>
+  </div>
+  <div class="stat">
+   <small>आज की जमा</small>
+   <h2 class="green" id="jama">₹0</h2>
+  </div>
+ </div>
+
+ <div class="actions">
+  <button onclick="openAdd()">+ नया ग्राहक</button>
+ </div>
+
+ <div class="title">ग्राहकों का हिसाब</div>
+ <input class="search" id="search" placeholder="⌕ नाम या मोबाइल नंबर खोजें..." oninput="render()">
+ <div id="list"></div>
+ <div class="footer">DIGITAL KHATA • Version 4.0</div>
+</div>
+
+<div class="modal" id="addModal">
+ <div class="box">
+  <h3>नया ग्राहक जोड़ें</h3>
+  <label>ग्राहक का नाम</label>
+  <input id="newName" placeholder="पूरा नाम">
+  <label>मोबाइल नंबर</label>
+  <input id="newPhone" type="tel" maxlength="10" placeholder="10 अंकों का नंबर">
+  <div class="row">
+   <button class="light" onclick="closeModal('addModal')">रद्द करें</button>
+   <button onclick="addCustomer()">सेव करें</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="profileModal">
+ <div class="box">
+  <div class="profile-head">
+   <div class="avatar" id="avatar">A</div>
+   <h2 id="profileName"></h2>
+   <p id="profilePhone"></p>
+   <div class="profile-balance" id="profileBalance">₹0</div>
+   <small>कुल बाकी पैसा</small>
+  </div>
+
+  <div class="actions">
+   <button onclick="openTransaction('udhar')">+ उधार</button>
+   <button class="light" onclick="openTransaction('jama')">+ जमा</button>
+  </div>
+
+  <button class="light" style="width:100%" onclick="shareKhata()">WhatsApp पर हिसाब भेजें</button>
+
+  <div class="title">लेन-देन की हिस्ट्री</div>
+  <div id="transactions"></div>
+
+  <hr>
+  <div class="row">
+   <button class="light" onclick="editCustomer()">Edit</button>
+   <button class="danger" onclick="deleteCustomer()">Delete</button>
+  </div>
+  <button class="light" style="width:100%;margin-top:10px" onclick="closeModal('profileModal')">बंद करें</button>
+ </div>
+</div>
+
+<div class="modal" id="transactionModal">
+ <div class="box">
+  <h3 id="transactionTitle">नया लेन-देन</h3>
+  <label>रकम (₹)</label>
+  <input id="txAmount" type="number" min="1" placeholder="रकम लिखें">
+  <label>विवरण</label>
+  <input id="txNote" placeholder="जैसे सामान खरीदा">
+  <div class="row">
+   <button class="light" onclick="closeModal('transactionModal')">रद्द करें</button>
+   <button onclick="saveTransaction()">सेव करें</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="editModal">
+ <div class="box">
+  <h3>ग्राहक की जानकारी बदलें</h3>
+  <label>नाम</label>
+  <input id="editName">
+  <label>मोबाइल नंबर</label>
+  <input id="editPhone" maxlength="10" type="tel">
+  <div class="row">
+   <button class="light" onclick="closeModal('editModal')">रद्द करें</button>
+   <button onclick="saveEdit()">अपडेट करें</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const KEY="digitalKhataCustomers";
+let customers=[];
+let selectedId=null;
+let transactionType="udhar";
+
+function load(){
+ try{
+  let data=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(!Array.isArray(data))throw Error("Invalid data");
+  customers=data;
+ }catch(e){
+  alert("पुराना डेटा पढ़ने में समस्या है। पुराने डेटा को सुरक्षित रखें।");
+  customers=[];
+ }
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(customers));
+}
+
+function money(n){
+ return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function balance(c){
+ return c.transactions.reduce((s,t)=>
+  s+(t.type==="udhar"?t.amount:-t.amount),0);
+}
+
+function today(){
+ let d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function render(){
+ let total=0,u=0,j=0;
+ customers.forEach(c=>{
+  total+=balance(c);
+  c.transactions.forEach(t=>{
+   if(t.date===today()){
+    if(t.type==="udhar")u+=t.amount;
+    else j+=t.amount;
+   }
+  });
+ });
+
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("udhar").textContent=money(u);
+ document.getElementById("jama").textContent=money(j);
+ document.getElementById("count").textContent=customers.length+" ग्राहक";
+
+ let q=document.getElementById("search").value.toLowerCase().trim();
+ let list=document.getElementById("list");
+ list.replaceChildren();
+
+ let found=customers.filter(c=>
+  c.name.toLowerCase().includes(q)||(c.phone||"").includes(q)
+ );
+
+ if(!found.length){
+  let e=document.createElement("div");
+  e.className="empty";
+  e.textContent=customers.length?"कोई ग्राहक नहीं मिला":"अभी कोई ग्राहक नहीं है।";
+  list.append(e);
+  return;
+ }
+
+ found.forEach(c=>{
+  let div=document.createElement("div");
+  div.className="customer";
+
+  let person=document.createElement("div");
+  person.className="person";
+
+  let av=document.createElement("div");
+  av.className="avatar";
+  av.textContent=c.name.charAt(0).toUpperCase();
+
+  let info=document.createElement("div");
+  let name=document.createElement("strong");
+  name.textContent=c.name;
+  let phone=document.createElement("small");
+  phone.textContent=c.phone||"नंबर नहीं";
+  info.append(name,phone);
+  person.append(av,info);
+
+  let right=document.createElement("div");
+  right.className="amount";
+  right.textContent=money(balance(c));
+  right.style.color=balance(c)>0?"#d84b4b":"#08784c";
+
+  let btn=document.createElement("button");
+  btn.className="light";
+  btn.textContent="हिसाब देखें";
+  btn.style.display="block";
+  btn.style.marginTop="7px";
+  btn.onclick=()=>openProfile(c.id);
+
+  let wrap=document.createElement("div");
+  wrap.style.textAlign="right";
+  wrap.append(right,btn);
+
+  div.append(person,wrap);
+  list.append(div);
+ });
+}
+
+function openAdd(){
+ document.getElementById("addModal").style.display="flex";
+}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
+
+function addCustomer(){
+ let name=document.getElementById("newName").value.trim();
+ let phone=document.getElementById("newPhone").value.trim();
+
+ if(!name)return alert("नाम लिखें");
+ if(phone&&!/^[0-9]{10}$/.test(phone))return alert("सही 10 अंकों का नंबर लिखें");
+
+ customers.push({
+  id:Date.now().toString(),
+  name,phone,transactions:[]
+ });
+
+ save();
+ document.getElementById("newName").value="";
+ document.getElementById("newPhone").value="";
+ closeModal("addModal");
+ render();
+}
+
+function openProfile(id){
+ selectedId=id;
+ let c=customers.find(x=>x.id===id);
+ if(!c)return;
+
+ document.getElementById("avatar").textContent=c.name.charAt(0).toUpperCase();
+ document.getElementById("profileName").textContent=c.name;
+ document.getElementById("profilePhone").textContent=c.phone||"मोबाइल नंबर नहीं";
+ document.getElementById("profileBalance").textContent=money(balance(c));
+
+ let area=document.getElementById("transactions");
+ area.replaceChildren();
+
+ if(!c.transactions.length){
+  let p=document.createElement("p");
+  p.textContent="अभी कोई लेन-देन नहीं है।";
+  area.append(p);
+ }
+
+ [...c.transactions].reverse().forEach(t=>{
+  let div=document.createElement("div");
+  div.className="transaction";
+
+  let left=document.createElement("div");
+  let title=document.createElement("strong");
+  title.textContent=t.type==="udhar"?"उधार दिया":"पैसा जमा";
+  let note=document.createElement("small");
+  note.textContent=t.date+(t.note?"\n"+t.note:"");
+  left.append(title,note);
+
+  let right=document.createElement("strong");
+  right.textContent=(t.type==="udhar"?"+":"-")+money(t.amount);
+  right.style.color=t.type==="udhar"?"#d84b4b":"#08784c";
+
+  div.append(left,right);
+  area.append(div);
+ });
+
+ document.getElementById("profileModal").style.display="flex";
+}
+
+function openTransaction(type){
+ transactionType=type;
+ document.getElementById("transactionTitle").textContent=type==="udhar"?"उधार दर्ज करें":"जमा दर्ज करें";
+ document.getElementById("txAmount").value="";
+ document.getElementById("txNote").value="";
+ closeModal("profileModal");
+ document.getElementById("transactionModal").style.display="flex";
+}
+
+function saveTransaction(){
+ let amount=Number(document.getElementById("txAmount").value);
+ let note=document.getElementById("txNote").value.trim();
+
+ if(!Number.isSafeInteger(amount)||amount<=0)return alert("सही रकम लिखें");
+
+ let c=customers.find(x=>x.id===selectedId);
+ if(!c)return;
+
+ if(transactionType==="jama"&&amount>balance(c))
+  return alert("जमा रकम बाकी रकम से ज्यादा है");
+
+ c.transactions.push({
+  amount,type:transactionType,note,date:today()
+ });
+
+ save();
+ closeModal("transactionModal");
+ render();
+ openProfile(c.id);
+}
+
+function editCustomer(){
+ let c=customers.find(x=>x.id===selectedId);
+ if(!c)return;
+ document.getElementById("editName").value=c.name;
+ document.getElementById("editPhone").value=c.phone||"";
+ closeModal("profileModal");
+ document.getElementById("editModal").style.display="flex";
+}
+
+function saveEdit(){
+ let c=customers.find(x=>x.id===selectedId);
+ let name=document.getElementById("editName").value.trim();
+ let phone=document.getElementById("editPhone").value.trim();
+
+ if(!name)return alert("नाम लिखें");
+ if(phone&&!/^[0-9]{10}$/.test(phone))return alert("सही नंबर लिखें");
+
+ c.name=name;
+ c.phone=phone;
+ save();
+ closeModal("editModal");
+ render();
+ openProfile(c.id);
+}
+
+function deleteCustomer(){
+ let c=customers.find(x=>x.id===selectedId);
+ if(!c)return;
+ if(!confirm(c.name+" का पूरा हिसाब हटाना चाहते हैं?"))return;
+
+ customers=customers.filter(x=>x.id!==selectedId);
+ save();
+ selectedId=null;
+ closeModal("profileModal");
+ render();
+}
+
+function shareKhata(){
+ let c=customers.find(x=>x.id===selectedId);
+ if(!c)return;
+ if(!c.phone)return alert("पहले ग्राहक का मोबाइल नंबर जोड़ें");
+
+ let msg="नमस्ते "+c.name+
+ "\nआपका Digital Khata हिसाब:"+
+ "\nकुल बाकी: "+money(balance(c))+
+ "\n\nधन्यवाद!";
+
+ let url="https://wa.me/91"+c.phone+"?text="+encodeURIComponent(msg);
+ window.open(url,"_blank");
+}
+
+load();
+render();
+</script>
+</body>
+</html>
