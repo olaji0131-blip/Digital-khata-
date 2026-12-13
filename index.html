@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Khata</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f4;color:#183329;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px;background:#12834b;color:white;font-weight:600}
+button:disabled{opacity:.5}
+input{width:100%;padding:13px;border:1px solid #d6e2da;border-radius:9px;margin:7px 0 13px;background:white}
+header{background:#087b45;color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;font-size:21px}
+header button{background:#ffffff;color:#087b45;padding:9px 12px}
+main{max-width:700px;margin:auto;padding:15px}
+.card{background:white;border-radius:13px;padding:15px;margin:12px 0;box-shadow:0 2px 9px #1833290d}
+.auth{max-width:430px;margin:45px auto}
+.auth h2{text-align:center;color:#087b45}
+.muted{color:#718078;font-size:13px}
+.green{color:#087b45}
+.red{color:#d04444}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:white;border-radius:12px;padding:14px}
+.stat strong{display:block;font-size:21px;margin-top:7px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.customer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.customer h3{margin:0 0 5px;font-size:16px}
+.customer p{margin:0;font-size:13px;color:#718078}
+.customer button{padding:9px 12px}
+.small{font-size:12px;padding:8px}
+.secondary{background:#e8f4ec;color:#087b45}
+.danger{background:#ffeaea;color:#b52e2e}
+.hidden{display:none!important}
+h3{margin-top:5px}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+.transaction{border-bottom:1px solid #edf1ee;padding:11px 0;display:flex;justify-content:space-between;gap:10px}
+.transaction:last-child{border:0}
+#message{padding:10px;border-radius:8px;margin:10px 0;display:none;background:#fff1d8;color:#704c00}
+label{font-size:13px;font-weight:600}
+footer{text-align:center;color:#849188;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>📒 Digital Khata</h2>
+  <button id="logoutBtn" class="hidden">Logout</button>
+</header>
+
+<div id="message"></div>
+
+<section id="authScreen" class="auth card">
+  <h2>Digital Khata</h2>
+  <p class="muted" style="text-align:center">अपना अकाउंट बनाएं या Login करें</p>
+
+  <button id="googleBtn" style="width:100%;margin:10px 0">Google से Login करें</button>
+  <div style="text-align:center;color:#87948c;margin:8px">या Email से</div>
+
+  <label>Email Address</label>
+  <input id="email" type="email" placeholder="अपना Email लिखें">
+
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Password लिखें">
+
+  <button id="loginBtn" style="width:100%">Login करें</button>
+  <button id="signupBtn" class="secondary" style="width:100%;margin-top:9px">नया अकाउंट बनाएं</button>
+  <button id="resetBtn" class="secondary" style="width:100%;margin-top:9px">Password भूल गए?</button>
+  <p class="muted" style="text-align:center">Login करके अपना हिसाब Cloud में सुरक्षित रखें।</p>
+</section>
+
+<main id="appScreen" class="hidden">
+  <div class="stats">
+    <div class="stat">
+      <span class="muted">कुल ग्राहक</span>
+      <strong id="totalCustomers">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">कुल उधार बाकी</span>
+      <strong id="totalBalance" class="red">₹0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">आज का उधार</span>
+      <strong id="todayUdhar" class="red">₹0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">आज की जमा</span>
+      <strong id="todayJama" class="green">₹0</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>नया ग्राहक जोड़ें</h3>
+    <input id="newName" placeholder="ग्राहक का नाम">
+    <input id="newPhone" type="tel" placeholder="ग्राहक का मोबाइल नंबर (वैकल्पिक)">
+    <button id="addCustomerBtn" style="width:100%">+ ग्राहक जोड़ें</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <h3>सभी ग्राहक</h3>
+      <span id="customerCount" class="muted">0 ग्राहक</span>
+    </div>
+    <input id="search" placeholder="ग्राहक का नाम खोजें...">
+    <div id="customerList"></div>
+  </div>
+
+  <section id="detailScreen" class="card hidden">
+    <div class="section-title">
+      <h3 id="detailName">ग्राहक का नाम</h3>
+      <button id="backBtn" class="secondary small">वापस</button>
+    </div>
+    <p id="detailPhone" class="muted"></p>
+    <p>बाकी हिसाब: <strong id="detailBalance">₹0</strong></p>
+
+    <div class="row">
+      <button id="udharBtn">+ उधार</button>
+      <button id="jamaBtn" class="secondary">− जमा</button>
+    </div>
+
+    <div id="transactionForm" class="hidden">
+      <h3 id="transactionHeading">लेन-देन जोड़ें</h3>
+      <label>रकम (₹)</label>
+      <input id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="रकम लिखें">
+      <label>विवरण (वैकल्पिक)</label>
+      <input id="transactionNote" placeholder="जैसे सामान या भुगतान">
+      <div class="row">
+        <button id="saveTransactionBtn">सेव करें</button>
+        <button id="cancelTransactionBtn" class="secondary">रद्द करें</button>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:20px">
+      <h3>लेन-देन हिस्ट्री</h3>
+      <button id="downloadBtn" class="secondary small">डाउनलोड</button>
+    </div>
+    <div id="transactionList"></div>
+
+    <div class="row" style="margin-top:15px">
+      <button id="editCustomerBtn" class="secondary">ग्राहक Edit</button>
+      <button id="deleteCustomerBtn" class="danger">ग्राहक Delete</button>
+    </div>
+  </section>
+</main>
+
+<footer>Digital Khata · आपका हिसाब, आपके अकाउंट में</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendPasswordResetEmail, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+  getFirestore, collection, addDoc, getDocs, doc,
+  updateDoc, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+// Firebase configuration
+const firebaseConfig = {
+ apiKey: "AIzaSyB7Zy8kFO_o4QomA9Gne9dl_laPJcL4Jc",
+ authDomain: "digital-khata-829ac.firebaseapp.com",
+ projectId: "digital-khata-829ac",
+ storageBucket: "digital-khata-829ac.firebasestorage.app",
+ messagingSenderId: "504255191534",
+ appId: "1:504255191534:web:d0d6980825b0f891c6d6ff",
+ measurementId: "G-68813CLXVN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let currentUser = null;
+let customers = [];
+let selectedId = null;
+let transactionType = "udhar";
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message){
+  $("message").textContent = message;
+  $("message").style.display = "block";
+  window.scrollTo(0,0);
+  setTimeout(()=>$("message").style.display="none",5000);
+}
+
+function money(value){
+  return "₹" + Number(value || 0).toLocaleString("en-IN",{
+    maximumFractionDigits:2
+  });
+}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function customerCollection(){
+  return collection(db,"users",currentUser.uid,"customers");
+}
+
+function customerDocument(id){
+  return doc(db,"users",currentUser.uid,"customers",id);
+}
+
+function localDate(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function transactionDate(t){
+  if(t.date) return t.date;
+  return "";
+}
+
+// Email login
+$("loginBtn").onclick = async()=>{
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if(!email || !password) return showMessage("Email और Password लिखें।");
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(e){showMessage(e.message);}
+};
+
+// Create account
+$("signupBtn").onclick = async()=>{
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if(!email || !password) return showMessage("Email और Password लिखें।");
+  if(password.length < 6) return showMessage("Password कम से कम 6 अक्षर का होना चाहिए।");
+  try{
+    await createUserWithEmailAndPassword(auth,email,password);
+    showMessage("आपका अकाउंट बन गया!");
+  }catch(e){showMessage(e.message);}
+};
+
+// Google login
+$("googleBtn").onclick = async()=>{
+  try{
+    await signInWithPopup(auth,provider);
+  }catch(e){showMessage(e.message);}
+};
+
+// Reset password
+$("resetBtn").onclick = async()=>{
+  const email = $("email").value.trim();
+  if(!email) return showMessage("पहले Email लिखें।");
+  try{
+    await sendPasswordResetEmail(auth,email);
+    showMessage("Password Reset लिंक आपके Email पर भेज दिया गया है।");
+  }catch(e){showMessage(e.message);}
+};
+
+// Auth state
+onAuthStateChanged(auth,async user=>{
+  currentUser = user;
+  if(user){
+    $("authScreen").classList.add("hidden");
+    $("appScreen").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    await loadCustomers();
+  }else{
+    customers = [];
+    selectedId = null;
+    $("authScreen").classList.remove("hidden");
+    $("appScreen").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("detailScreen").classList.add("hidden");
+  }
+});
+
+// Logout
+$("logoutBtn").onclick = async()=>{
+  await signOut(auth);
+};
+
+// Load customer data from Firestore
+async function loadCustomers(){
+  try{
+    const snapshot = await getDocs(customerCollection());
+    customers = snapshot.docs.map(item=>({
+      id:item.id,
+      ...item.data()
+    }));
+    render();
+  }catch(e){
+    showMessage("डेटा लोड नहीं हुआ: "+e.message);
+  }
+}
+
+// Add customer
+$("addCustomerBtn").onclick = async()=>{
+  const name = $("newName").value.trim();
+  const phone = $("newPhone").value.trim();
+  if(!name) return showMessage("ग्राहक का नाम लिखें।");
+
+  try{
+    await addDoc(customerCollection(),{
+      name,
+      phone,
+      transactions:[],
+      balance:0,
+      createdAt:serverTimestamp()
+    });
+    $("newName").value = "";
+    $("newPhone").value = "";
+    await loadCustomers();
+    showMessage("ग्राहक जुड़ गया।");
+  }catch(e){showMessage(e.message);}
+};
+
+// Dashboard and customer list
+function render(){
+  const today = localDate();
+  let totalBalance = 0;
+  let todayUdhar = 0;
+  let todayJama = 0;
+
+  customers.forEach(c=>{
+    totalBalance += Number(c.balance || 0);
+    (c.transactions || []).forEach(t=>{
+      if(transactionDate(t) === today){
+        if(t.type === "udhar") todayUdhar += Number(t.amount || 0);
+        if(t.type === "jama") todayJama += Number(t.amount || 0);
+      }
+    });
+  });
+
+  $("totalCustomers").textContent = customers.length;
+  $("customerCount").textContent = customers.length+" ग्राहक";
+  $("totalBalance").textContent = money(totalBalance);
+  $("todayUdhar").textContent = money(todayUdhar);
+  $("todayJama").textContent = money(todayJama);
+
+  const query = $("search").value.trim().toLowerCase();
+  const filtered = customers.filter(c=>
+    (c.name || "").toLowerCase().includes(query) ||
+    (c.phone || "").includes(query)
+  );
+
+  $("customerList").innerHTML = filtered.length ? filtered.map(c=>`
+    <div class="customer" style="padding:13px 0;border-bottom:1px solid #edf1ee">
+      <div>
+        <h3>${safe(c.name)}</h3>
+        <p>${safe(c.phone || "नंबर नहीं दिया")}</p>
+        <strong class="${Number(c.balance||0)>0?'red':Number(c.balance||0)<0?'green':''}">
+          ${money(c.balance)}
+        </strong>
+      </div>
+      <button class="small openCustomer" data-id="${safe(c.id)}">खाता खोलें</button>
+    </div>
+  `).join("") : '<p class="muted">अभी कोई ग्राहक नहीं है।</p>';
+}
+
+$("search").addEventListener("input",render);
+
+// Open customer account
+$("customerList").addEventListener("click",event=>{
+  const button = event.target.closest(".openCustomer");
+  if(!button) return;
+  openCustomer(button.dataset.id);
+});
+
+function openCustomer(id){
+  selectedId = id;
+  const c = customers.find(x=>x.id===id);
+  if(!c) return;
+  $("detailScreen").classList.remove("hidden");
+  $("detailName").textContent = c.name;
+  $("detailPhone").textContent = c.phone || "मोबाइल नंबर नहीं दिया";
+  $("detailBalance").textContent = money(c.balance);
+  $("transactionForm").classList.add("hidden");
+
+  const list = [...(c.transactions || [])].reverse();
+  $("transactionList").innerHTML = list.length ? list.map(t=>`
+    <div class="transaction">
+      <div>
+        <strong>${t.type==="udhar"?"उधार":"जमा"}</strong>
+        <div class="muted">${safe(t.note || "")}</div>
+        <div class="muted">${safe(t.date || "")}</div>
+      </div>
+      <strong class="${t.type==="udhar"?"red":"green"}">
+        ${t.type==="udhar"?"+":"−"}${money(t.amount)}
+      </strong>
+    </div>
+  `).join("") : '<p class="muted">अभी कोई लेन-देन नहीं है।</p>';
+
+  $("detailScreen").scrollIntoView({behavior:"smooth"});
+}
+
+$("backBtn").onclick = ()=>{
+  $("detailScreen").classList.add("hidden");
+  selectedId = null;
+};
+
+// Open transaction form
+function showTransactionForm(type){
+  transactionType = type;
+  $("transactionHeading").textContent = type==="udhar"?"उधार जोड़ें":"जमा जोड़ें";
+  $("transactionAmount").value = "";
+  $("transactionNote").value = "";
+  $("transactionForm").classList.remove("hidden");
+}
+$("udharBtn").onclick = ()=>showTransactionForm("udhar");
+$("jamaBtn").onclick = ()=>showTransactionForm("jama");
+$("cancelTransactionBtn").onclick = ()=>$("transactionForm").classList.add("hidden");
+
+// Save transaction
+$("saveTransactionBtn").onclick = async()=>{
+  const c = customers.find(x=>x.id===selectedId);
+  if(!c) return;
+
+  const amount = Number($("transactionAmount").value);
+  const note = $("transactionNote").value.trim();
+
+  if(!Number.isFinite(amount) || amount<=0){
+    return showMessage("सही रकम लिखें।");
+  }
+
+  const transactions = [...(c.transactions || []),{
+    type:transactionType,
+    amount,
+    note,
+    date:localDate(),
+    time:new Date().toLocaleTimeString("en-IN")
+  }];
+
+  const balance = Number(c.balance || 0) +
+    (transactionType==="udhar" ? amount : -amount);
+
+  try{
+    await updateDoc(customerDocument(c.id),{
+      transactions,
+      balance
+    });
+    await loadCustomers();
+    openCustomer(c.id);
+    showMessage("लेन-देन सेव हो गया।");
+  }catch(e){showMessage(e.message);}
+};
+
+// Edit customer
+$("editCustomerBtn").onclick = async()=>{
+  const c = customers.find(x=>x.id===selectedId);
+  if(!c) return;
+  const name = prompt("ग्राहक का नया नाम:",c.name);
+  if(name === null) return;
+  if(!name.trim()) return showMessage("नाम खाली नहीं हो सकता।");
+  const phone = prompt("ग्राहक का मोबाइल नंबर:",c.phone || "");
+  if(phone === null) return;
+
+  try{
+    await updateDoc(customerDocument(c.id),{
+      name:name.trim(),
+      phone:phone.trim()
+    });
+    await loadCustomers();
+    openCustomer(c.id);
+    showMessage("ग्राहक की जानकारी बदल गई।");
+  }catch(e){showMessage(e.message);}
+};
+
+// Delete customer
+$("deleteCustomerBtn").onclick = async()=>{
+  const c = customers.find(x=>x.id===selectedId);
+  if(!c) return;
+  if(!confirm("क्या आप "+c.name+" का पूरा खाता हटाना चाहते हैं? यह वापस नहीं आएगा।")) return;
+
+  try{
+    await deleteDoc(customerDocument(c.id));
+    selectedId = null;
+    $("detailScreen").classList.add("hidden");
+    await loadCustomers();
+    showMessage("ग्राहक का खाता हटा दिया गया।");
+  }catch(e){showMessage(e.message);}
+};
+
+// Download customer statement as CSV
+$("downloadBtn").onclick = ()=>{
+  const c = customers.find(x=>x.id===selectedId);
+  if(!c) return;
+
+  const rows = [
+    ["ग्राहक",c.name],
+    ["मोबाइल",c.phone || ""],
+    ["बाकी हिसाब",c.balance || 0],
+    [],
+    ["प्रकार","रकम","विवरण","तारीख","समय"]
+  ];
+
+  (c.transactions || []).forEach(t=>{
+    rows.push([
+      t.type==="udhar"?"उधार":"जमा",
+      t.amount,
+      t.note || "",
+      t.date || "",
+      t.time || ""
+    ]);
+  });
+
+  const csv = "\uFEFF" + rows.map(row=>
+    row.map(value=>'"'+String(value ?? "").replace(/"/g,'""')+'"').join(",")
+  ).join("\n");
+
+  const blob = new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (c.name || "customer")+"_khata.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+</script>
+</body>
+</html>
