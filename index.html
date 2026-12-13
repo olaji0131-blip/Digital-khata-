@@ -272,20 +272,18 @@ function showMessage(msg,color){
  el.textContent=msg;
  el.style.color=color||"#d84b4b";
 }
-
 window.googleLogin=async()=>{
- showMessage("Google Login शुरू हो रहा है...","#08784c");
+ alert("Google button working");
 
  try{
   const result=await signInWithPopup(auth,provider);
-  showMessage("Login सफल: "+result.user.email,"#08784c");
+  alert("Login successful: "+result.user.email);
  }catch(e){
-  showMessage("ERROR CODE: "+e.code+" | "+e.message);
-  console.error("Google Login Error:",e);
-  alert("Google Login Error:\n"+e.code+"\n"+e.message);
+  alert("ERROR: "+e.code+"\n"+e.message);
+  console.error(e);
  }
 };
-
+  
 window.sendOTP=async()=>{
  const phone=document.getElementById("phoneInput").value.trim();
  if(!/^[0-9]{10}$/.test(phone))return showMessage(tr("validPhone"));
